@@ -5,5 +5,5 @@
 - [x] Report a stray page with form
 - [x] Volunteer page with form
 - [x] Store every form submission
-- [ ] Email each submission to the owner — waiting on owner's email address and a verified sender domain they own
+- [ ] Email each submission to the owner — sends to eliseysigma583@gmail.com; waiting on a verified sender domain the owner owns
 - [ ] Puppy's real name/details — waiting on owner (using "Canela" for now)
