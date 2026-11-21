@@ -1,5 +1,4 @@
 import canela from "@/assets/puppy-canela.jpg.asset.json";
-import luna from "@/assets/pet-dog-luna.jpg";
 import mango from "@/assets/pet-kitten-mango.jpg";
 import nube from "@/assets/pet-cat-nube.jpg";
 
@@ -25,17 +24,6 @@ export const pets: Pet[] = [
     traits: ["Playful", "Cuddly", "Loves blankets"],
     story:
       "Found near the Ojochal river with her siblings. Canela is all smiles, follows you everywhere and naps in the sun.",
-  },
-  {
-    id: "luna",
-    name: "Luna",
-    species: "dog",
-    age: "3 years",
-    sex: "Girl",
-    photo: luna,
-    traits: ["Gentle", "Beach walks", "Good with kids"],
-    story:
-      "Luna wandered the Uvita beach road for months. Calm, loyal and happiest on a long walk by the ocean.",
   },
   {
     id: "mango",
