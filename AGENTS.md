@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Visitor forms insert directly from the browser into insert-only tables (adoption_requests, stray_reports, volunteer_signups) with zod validation in src/lib/submissions.ts; anon has INSERT only, never SELECT, so submissions stay private.
+- Pet listings live in src/lib/pets.ts as static data until the owner needs to manage them; keeps the first version simple.
+- Shared header/footer render in src/routes/__root.tsx around <Outlet />.
