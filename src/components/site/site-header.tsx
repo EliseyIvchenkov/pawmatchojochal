@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, PawPrint, X } from "lucide-react";
 import { useState } from "react";
+import logoAsset from "@/assets/pawmatch-logo.png.asset.json";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -16,10 +17,10 @@ export function SiteHeader() {
     <header className="relative z-30 bg-background">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 pt-4 pb-3">
         <Link to="/" className="group flex items-center gap-2" onClick={() => setOpen(false)}>
-          <PawPrint
-            className="size-10 fill-primary text-foreground transition-transform group-hover:rotate-[-12deg]"
-            strokeWidth={1.5}
-            aria-hidden
+          <img
+            src={logoAsset.url}
+            alt=""
+            className="h-12 w-auto rounded-xl transition-transform group-hover:rotate-[-6deg]"
           />
           <span className="flex flex-col leading-none">
             <span className="font-brand text-3xl font-extrabold text-foreground">
