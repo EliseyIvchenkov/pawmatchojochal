@@ -5,5 +5,6 @@
 - [x] Report a stray page with form
 - [x] Volunteer page with form
 - [x] Store every form submission
+- [x] Remove every dog but Canela; add the owner's 8 new pet photos
 - [ ] Email each submission to the owner — sends to eliseysigma583@gmail.com; waiting on a verified sender domain the owner owns
-- [ ] Puppy's real name/details — waiting on owner (using "Canela" for now)
+- [ ] Real names/details for Canela and the 8 new pets — waiting on owner (made up for now)
