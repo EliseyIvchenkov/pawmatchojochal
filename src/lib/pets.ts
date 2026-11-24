@@ -7,8 +7,6 @@ import litter from "@/assets/puppies-litter.jpg.asset.json";
 import creamEars from "@/assets/dog-cream-ears.jpg.asset.json";
 import redCollar from "@/assets/dog-red-collar.jpg.asset.json";
 import orangeKitten from "@/assets/kitten-orange-basket.jpg.asset.json";
-import mango from "@/assets/pet-kitten-mango.jpg";
-import nube from "@/assets/pet-cat-nube.jpg";
 
 export type Pet = {
   id: string;
@@ -120,27 +118,5 @@ export const pets: Pet[] = [
     traits: ["Curious", "Basket napper", "Litter trained"],
     story:
       "Naranja was found crying under a market stall. Now he spends his days curled in his basket, watching the world with big eyes.",
-  },
-  {
-    id: "mango",
-    name: "Mango",
-    species: "cat",
-    age: "4 months",
-    sex: "Boy",
-    photo: mango,
-    traits: ["Curious", "Chatty", "Litter trained"],
-    story:
-      "Rescued from a storm drain as a tiny kitten. Mango is curious about everything and purrs the moment you pick him up.",
-  },
-  {
-    id: "nube",
-    name: "Nube",
-    species: "cat",
-    age: "5 years",
-    sex: "Girl",
-    photo: nube,
-    traits: ["Relaxed", "Indoor cat", "Lap lover"],
-    story:
-      "Nube was left behind when her family moved away. She's a quiet companion who loves a sunny veranda.",
   },
 ];
