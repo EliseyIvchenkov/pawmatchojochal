@@ -10,5 +10,6 @@
 - [x] Logo next to "PawMatch" — kept the owner's orange heart-and-paw, dark edge lines removed
 - [x] Republish so the live site picks up the cleaned header logo and tab icon
 - [x] Email adoption requests to eliseysigma583@gmail.com via secure server-side Gmail integration (DB saved first, failures don't lose requests)
+- [x] Permanent site address: pawmatchojochal.lovable.app (pawmatch was taken by another project)
 - [ ] Email stray reports and volunteer signups to eliseysigma583@gmail.com (optional, not yet requested)
 - [ ] Real names/details for Canela and the 8 new pets — waiting on owner (made up for now)
