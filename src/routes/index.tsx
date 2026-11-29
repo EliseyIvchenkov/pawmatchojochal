@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronRight, HandHeart, Heart, Megaphone, PawPrint, Sparkles } from "lucide-react";
 import heroImage from "@/assets/hero-dog-kitten.jpg";
+import { DonationSection } from "@/components/site/donation-section";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
@@ -112,6 +113,8 @@ function Index() {
           ))}
         </ul>
       </section>
+
+      <DonationSection />
     </>
   );
 }
