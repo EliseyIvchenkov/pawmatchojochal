@@ -9,5 +9,6 @@
 - [x] Remove Mango and Nube (cats) from the Adopt page
 - [x] Logo next to "PawMatch" — kept the owner's orange heart-and-paw, dark edge lines removed
 - [x] Republish so the live site picks up the cleaned header logo and tab icon
-- [ ] Email each submission to the owner — sends to eliseysigma583@gmail.com; waiting on a verified sender domain the owner owns
+- [x] Email adoption requests to eliseysigma583@gmail.com via secure server-side Gmail integration (DB saved first, failures don't lose requests)
+- [ ] Email stray reports and volunteer signups to eliseysigma583@gmail.com (optional, not yet requested)
 - [ ] Real names/details for Canela and the 8 new pets — waiting on owner (made up for now)

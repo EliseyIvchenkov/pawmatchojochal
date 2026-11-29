@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { Heart, PawPrint } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -8,8 +9,9 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { submitAdoptionRequest } from "@/lib/adoption.functions";
 import { pets, type Pet } from "@/lib/pets";
-import { adoptionSchema, submitAdoption, toFieldErrors, type FieldErrors } from "@/lib/submissions";
+import { adoptionSchema, toFieldErrors, type FieldErrors } from "@/lib/submissions";
 
 export const Route = createFileRoute("/adopt")({
   head: () => ({
@@ -99,6 +101,7 @@ function AdoptPage() {
 function AdoptionForm({ pet, onDone }: { pet: Pet; onDone: () => void }) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [sending, setSending] = useState(false);
+  const sendAdoption = useServerFn(submitAdoptionRequest);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -114,7 +117,7 @@ function AdoptionForm({ pet, onDone }: { pet: Pet; onDone: () => void }) {
     setErrors({});
     setSending(true);
     try {
-      await submitAdoption(parsed.data);
+      await sendAdoption({ data: parsed.data });
       toast.success(`Thank you! We got your request for ${pet.name}.`, {
         description: "Our team will get back to you soon.",
       });

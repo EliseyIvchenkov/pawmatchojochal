@@ -30,6 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Visitor forms insert directly from the browser into insert-only tables (adoption_requests, stray_reports, volunteer_signups) with zod validation in src/lib/submissions.ts; anon has INSERT only, never SELECT, so submissions stay private.
+- Adoption requests submit through the server function in src/lib/adoption.functions.ts (validates, inserts into insert-only adoption_requests, then sends an owner notification via the Gmail connector gateway); stray reports and volunteer signups insert directly into insert-only tables with zod validation in src/lib/submissions.ts; anon has INSERT only, never SELECT.
 - Pet listings live in src/lib/pets.ts as static data until the owner needs to manage them; keeps the first version simple.
 - Shared header/footer render in src/routes/__root.tsx around <Outlet />.
