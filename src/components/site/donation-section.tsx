@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, HandHeart, Heart, PawPrint } from "lucide-react";
+import { HandHeart, Heart, PawPrint } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const donationOptions = [
@@ -8,11 +8,9 @@ const donationOptions = [
   { amount: 50, impact: "helps a rescue on the road to a home" },
 ] as const;
 
-// Replace this with the owner's PayPal, GoFundMe or other secure donation page.
-const donationUrl = "";
-
 export function DonationSection() {
   const [selectedAmount, setSelectedAmount] = useState<number>(25);
+  const [clickedSoon, setClickedSoon] = useState(false);
 
   return (
     <section id="donate" aria-labelledby="donation-title" className="mx-auto mt-12 max-w-3xl scroll-mt-6 px-5">
@@ -45,7 +43,10 @@ export function DonationSection() {
                     key={amount}
                     type="button"
                     aria-pressed={selected}
-                    onClick={() => setSelectedAmount(amount)}
+                    onClick={() => {
+                      setSelectedAmount(amount);
+                      setClickedSoon(false);
+                    }}
                     className={`rounded-2xl border-2 px-2 py-3 font-brand text-2xl font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                       selected
                         ? "border-primary bg-primary text-primary-foreground shadow-cta"
@@ -63,20 +64,15 @@ export function DonationSection() {
           </fieldset>
 
           <div className="mt-5 text-center">
-            {donationUrl ? (
-              <Button asChild variant="cta" size="xl">
-                <a href={donationUrl} target="_blank" rel="noreferrer">
-                  Donate ${selectedAmount}
-                  <ArrowUpRight aria-hidden />
-                </a>
-              </Button>
-            ) : (
-              <Button type="button" variant="cta" size="xl" disabled>
-                Donate ${selectedAmount}
-                <Heart className="fill-primary-foreground" aria-hidden />
-              </Button>
-            )}
-            {!donationUrl && <p className="mt-3 text-sm text-muted-foreground">Online donations are coming soon.</p>}
+            <Button type="button" variant="cta" size="xl" onClick={() => setClickedSoon(true)}>
+              Donate ${selectedAmount}
+              <Heart className="fill-primary-foreground" aria-hidden />
+            </Button>
+            <p aria-live="polite" className="mx-auto mt-3 max-w-md text-sm text-muted-foreground">
+              {clickedSoon
+                ? "Thank you for wanting to help! Online donations will be available soon — check back shortly."
+                : "Online donations will be available soon. Thank you for caring about Ojochal's animals!"}
+            </p>
           </div>
         </div>
       </div>

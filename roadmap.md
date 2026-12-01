@@ -12,6 +12,7 @@
 - [x] Email adoption requests to eliseysigma583@gmail.com via secure server-side Gmail integration (DB saved first, failures don't lose requests)
 - [x] Permanent site address: pawmatchojochal.lovable.app (pawmatch was taken by another project)
 - [x] Add a homepage donation section with selectable $10/$25/$50 amounts
-- [ ] Connect the owner's payment link (Tilopay, Ko-fi, or GoFundMe) to the Donate button (waiting on link)
+- [x] Keep the Donate button and donation section with a friendly "coming soon" message (no payment link required for now)
+- [ ] Connect a donation payment link whenever the owner is ready (optional, deferred)
 - [ ] Email stray reports and volunteer signups to eliseysigma583@gmail.com (optional, not yet requested)
 - [ ] Real names/details for Canela and the 8 new pets — waiting on owner (made up for now)
