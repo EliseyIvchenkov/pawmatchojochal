@@ -23,6 +23,8 @@ export function formatRequestDate(date: Date): string {
 export function buildAdoptionNotificationBody(params: {
   petName: string;
   applicantName: string;
+  applicantEmail: string;
+  applicantPhone?: string | null;
   submittedAt: Date;
 }): string {
   const dateStr = formatRequestDate(params.submittedAt);
@@ -31,6 +33,8 @@ export function buildAdoptionNotificationBody(params: {
     "",
     `Pet: ${params.petName}`,
     `Applicant: ${params.applicantName}`,
+    `Email: ${params.applicantEmail}`,
+    ...(params.applicantPhone?.trim() ? [`Phone / WhatsApp: ${params.applicantPhone.trim()}`] : []),
     `Date: ${dateStr}`,
     "",
     "Full details are saved safely in your PawMatch database (adoption_requests).",

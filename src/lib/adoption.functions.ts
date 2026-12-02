@@ -60,6 +60,8 @@ export const submitAdoptionRequest = createServerFn({ method: "POST" })
       body: buildAdoptionNotificationBody({
         petName: data.pet_name,
         applicantName: data.full_name,
+        applicantEmail: data.email,
+        applicantPhone: data.phone,
         submittedAt: new Date(),
       }),
     });

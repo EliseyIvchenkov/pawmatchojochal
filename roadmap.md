@@ -10,6 +10,7 @@
 - [x] Logo next to "PawMatch" — kept the owner's orange heart-and-paw, dark edge lines removed
 - [x] Republish so the live site picks up the cleaned header logo and tab icon
 - [x] Email adoption requests to eliseysigma583@gmail.com via secure server-side Gmail integration (DB saved first, failures don't lose requests)
+- [x] Include applicant email and optional phone number in adoption notifications; Gmail send and applicant confirmation verified
 - [x] Permanent site address: pawmatchojochal.lovable.app (pawmatch was taken by another project)
 - [x] Add a homepage donation section with selectable $10/$25/$50 amounts
 - [x] Keep the Donate button and donation section with a friendly "coming soon" message (no payment link required for now)

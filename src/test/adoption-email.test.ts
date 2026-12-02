@@ -18,6 +18,7 @@ describe("adoption notification email", () => {
     const body = buildAdoptionNotificationBody({
       petName: "Canela",
       applicantName: "Maria Lopez",
+      applicantEmail: "maria@example.com",
       submittedAt: new Date("2026-11-29T18:00:00Z"),
     });
 
@@ -25,6 +26,38 @@ describe("adoption notification email", () => {
     expect(body).toContain("Canela");
     expect(body).toContain("Maria Lopez");
     expect(body).toContain("November 29, 2026");
+  });
+
+  it("includes the applicant email so the owner can reply", () => {
+    const body = buildAdoptionNotificationBody({
+      petName: "Canela",
+      applicantName: "Maria Lopez",
+      applicantEmail: "maria@example.com",
+      submittedAt: new Date("2026-12-02T01:00:00Z"),
+    });
+    expect(body).toContain("Email: maria@example.com");
+  });
+
+  it("includes the phone number when provided", () => {
+    const body = buildAdoptionNotificationBody({
+      petName: "Canela",
+      applicantName: "Maria Lopez",
+      applicantEmail: "maria@example.com",
+      applicantPhone: "+506 8888 1234",
+      submittedAt: new Date("2026-12-02T01:00:00Z"),
+    });
+    expect(body).toContain("Phone / WhatsApp: +506 8888 1234");
+  });
+
+  it.each([undefined, null, "", "   "])("omits the phone line when not entered (%s)", (phone) => {
+    const body = buildAdoptionNotificationBody({
+      petName: "Canela",
+      applicantName: "Maria Lopez",
+      applicantEmail: "maria@example.com",
+      ...(phone !== undefined ? { applicantPhone: phone } : {}),
+      submittedAt: new Date("2026-12-02T01:00:00Z"),
+    });
+    expect(body).not.toContain("Phone / WhatsApp:");
   });
 
   it("builds a valid base64url RFC 2822 message addressed to the owner with UTF-8 encoded subject", () => {
