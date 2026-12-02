@@ -61,7 +61,7 @@ function AdoptPage() {
             <div className="aspect-square overflow-hidden">
               <img
                 src={pet.photo}
-                alt={`${pet.name}, a ${pet.age} old ${pet.species}`}
+                alt={`${pet.name}, a ${pet.age ? `${pet.age} old ` : ""}${pet.species}`}
                 className="size-full object-cover transition-transform duration-500 hover:scale-105"
                 loading="lazy"
               />
@@ -70,7 +70,7 @@ function AdoptPage() {
               <div className="flex items-baseline justify-between gap-2">
                 <h2 className="text-2xl font-bold text-foreground">{pet.name}</h2>
                 <span className="text-sm font-semibold text-muted-foreground">
-                  {pet.sex} · {pet.age}
+                  {[pet.sex, pet.age].filter(Boolean).join(" · ")}
                 </span>
               </div>
               <ul className="mt-2 flex flex-wrap gap-1.5">

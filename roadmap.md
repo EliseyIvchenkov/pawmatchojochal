@@ -18,3 +18,4 @@
 - [ ] Email stray reports and volunteer signups to eliseysigma583@gmail.com (optional, not yet requested)
 - [ ] Real names/details for the remaining pets — waiting on owner (made up for now)
 - [x] Remove adopted Coco, Oreo, Luz, Canela, and Rocky, plus duplicate Miel, from available pets
+- [x] Add Nieve using the owner's photo, cropped to remove photo-viewer borders

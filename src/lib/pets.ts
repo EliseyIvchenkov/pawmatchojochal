@@ -3,19 +3,28 @@ import scruffy from "@/assets/puppy-scruffy.jpg.asset.json";
 import sleepy from "@/assets/puppy-sleepy.jpg.asset.json";
 import creamEars from "@/assets/dog-cream-ears.jpg.asset.json";
 import orangeKitten from "@/assets/kitten-orange-basket.jpg.asset.json";
+import nieve from "@/assets/puppy-nieve.jpg.asset.json";
 
 export type Pet = {
   id: string;
   name: string;
   species: "dog" | "cat";
-  age: string;
-  sex: "Girl" | "Boy" | "Siblings";
+  age?: string;
+  sex?: "Girl" | "Boy" | "Siblings";
   photo: string;
   traits: string[];
   story: string;
 };
 
 export const pets: Pet[] = [
+  {
+    id: "nieve",
+    name: "Nieve",
+    species: "dog",
+    photo: nieve.url,
+    traits: [],
+    story: "Nieve is looking for a home in Ojochal.",
+  },
   {
     id: "pelota",
     name: "Pelota",

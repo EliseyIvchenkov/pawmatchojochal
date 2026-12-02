@@ -32,4 +32,5 @@ use the editor.
 ## Project rules
 - Adoption requests submit through the server function in src/lib/adoption.functions.ts (validates, inserts into insert-only adoption_requests, then sends an owner notification via the Gmail connector gateway); stray reports and volunteer signups insert directly into insert-only tables with zod validation in src/lib/submissions.ts; anon has INSERT only, never SELECT.
 - Pet listings live in src/lib/pets.ts as static data until the owner needs to manage them; keeps the first version simple.
+- Pet age and sex are optional and omitted when unconfirmed, so new listings do not require invented details.
 - Shared header/footer render in src/routes/__root.tsx around <Outlet />.

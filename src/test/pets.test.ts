@@ -11,7 +11,15 @@ describe("available pets", () => {
 
   it("preserves the remaining pets", () => {
     expect(pets.map((pet) => pet.id)).toEqual([
-      "pelota", "chispa", "siesta", "orejas", "naranja",
+      "nieve", "pelota", "chispa", "siesta", "orejas", "naranja",
     ]);
+  });
+
+  it("adds Nieve as a dog without inventing age or sex", () => {
+    const pet = pets.find((pet) => pet.id === "nieve");
+    expect(pet?.name).toBe("Nieve");
+    expect(pet?.species).toBe("dog");
+    expect(pet?.age).toBeUndefined();
+    expect(pet?.sex).toBeUndefined();
   });
 });
