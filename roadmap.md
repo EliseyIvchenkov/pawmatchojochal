@@ -16,4 +16,5 @@
 - [x] Keep the Donate button and donation section with a friendly "coming soon" message (no payment link required for now)
 - [ ] Connect a donation payment link whenever the owner is ready (optional, deferred)
 - [ ] Email stray reports and volunteer signups to eliseysigma583@gmail.com (optional, not yet requested)
-- [ ] Real names/details for Canela and the 8 new pets — waiting on owner (made up for now)
+- [ ] Real names/details for the remaining pets — waiting on owner (made up for now)
+- [x] Remove adopted Coco, Oreo, Luz, Canela, and Rocky, plus duplicate Miel, from available pets
