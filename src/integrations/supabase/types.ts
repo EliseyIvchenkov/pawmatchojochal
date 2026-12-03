@@ -24,6 +24,7 @@ export type Database = {
           pet_name: string
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -51,18 +52,25 @@ export type Database = {
           description: string
           id: string
           location: string
+          photo_path: string | null
           reporter_contact: string
+          reporter_email: string | null
           reporter_name: string | null
+          reporter_phone: string | null
           urgency: string
         }
+        ComputedFields: never
         Insert: {
           animal_type: string
           created_at?: string
           description: string
           id?: string
           location: string
+          photo_path?: string | null
           reporter_contact: string
+          reporter_email?: string | null
           reporter_name?: string | null
+          reporter_phone?: string | null
           urgency: string
         }
         Update: {
@@ -71,8 +79,11 @@ export type Database = {
           description?: string
           id?: string
           location?: string
+          photo_path?: string | null
           reporter_contact?: string
+          reporter_email?: string | null
           reporter_name?: string | null
+          reporter_phone?: string | null
           urgency?: string
         }
         Relationships: []
@@ -88,6 +99,7 @@ export type Database = {
           message: string | null
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           availability?: string | null
           created_at?: string

@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Adoption requests submit through the server function in src/lib/adoption.functions.ts (validates, inserts into insert-only adoption_requests, then sends an owner notification via the Gmail connector gateway); stray reports and volunteer signups insert directly into insert-only tables with zod validation in src/lib/submissions.ts; anon has INSERT only, never SELECT.
+- All three public forms submit through server functions (src/lib/adoption.functions.ts for adoptions; src/lib/requests.functions.ts for stray reports and volunteer signups): each validates with zod, inserts into its insert-only table (anon has INSERT only, never SELECT), and sends an owner notification via the Gmail connector gateway; stray photos upload to private storage bucket `stray-photos` and attach to the Gmail notification.
 - Pet listings live in src/lib/pets.ts as static data until the owner needs to manage them; keeps the first version simple.
 - Pet age and sex are optional and omitted when unconfirmed, so new listings do not require invented details.
 - Shared header/footer render in src/routes/__root.tsx around <Outlet />.

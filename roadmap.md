@@ -15,7 +15,7 @@
 - [x] Add a homepage donation section with selectable $10/$25/$50 amounts
 - [x] Keep the Donate button and donation section with a friendly "coming soon" message (no payment link required for now)
 - [ ] Connect a donation payment link whenever the owner is ready (optional, deferred)
-- [ ] Email stray reports and volunteer signups to eliseysigma583@gmail.com (optional, not yet requested)
+- [x] Email stray reports and volunteer signups to eliseysigma583@gmail.com (including email and optional phone) and add optional animal photo upload on Report a Stray
 - [ ] Real names/details for the remaining pets — waiting on owner (made up for now)
 - [x] Remove adopted Coco, Oreo, Luz, Canela, and Rocky, plus duplicate Miel, from available pets
 - [x] Add Nieve using the owner's photo, cropped to remove photo-viewer borders

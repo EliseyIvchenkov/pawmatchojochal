@@ -1,13 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { Car, CheckCircle2, Footprints, Home, Megaphone, Stethoscope } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 import { PageIntro } from "@/components/site/page-intro";
 import { Field, inputClass, textareaClass } from "@/components/site/field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { submitVolunteerRequest } from "@/lib/requests.functions";
 import { cn } from "@/lib/utils";
-import { submitVolunteer, toFieldErrors, volunteerSchema, type FieldErrors } from "@/lib/submissions";
+import { toFieldErrors, volunteerSchema, type FieldErrors } from "@/lib/submissions";
 
 export const Route = createFileRoute("/volunteer")({
   head: () => ({
@@ -37,6 +40,7 @@ function VolunteerPage() {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [failed, setFailed] = useState(false);
+  const sendVolunteer = useServerFn(submitVolunteerRequest);
 
   function toggle(v: string) {
     setPicked((p) => (p.includes(v) ? p.filter((x) => x !== v) : [...p, v]));
@@ -58,7 +62,10 @@ function VolunteerPage() {
     setFailed(false);
     setSending(true);
     try {
-      await submitVolunteer(parsed.data);
+      await sendVolunteer({ data: parsed.data });
+      toast.success("Welcome to the pack!", {
+        description: "Thanks for signing up — we'll be in touch soon.",
+      });
       setSent(true);
     } catch {
       setFailed(true);

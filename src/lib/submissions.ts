@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { supabase } from "@/integrations/supabase/client";
 
 const optionalText = (max: number) =>
   z
@@ -17,13 +16,23 @@ export const adoptionSchema = z.object({
   message: optionalText(2000),
 });
 
+export const strayPhotoSchema = z.object({
+  dataBase64: z.string().min(1).max(6_000_000),
+  mimeType: z.enum(["image/jpeg", "image/png", "image/webp"]),
+  filename: z.string().trim().min(1).max(120),
+});
+
+export type StrayPhotoInput = z.infer<typeof strayPhotoSchema>;
+
 export const strayReportSchema = z.object({
   location: z.string().trim().min(3, "Where did you see the animal?").max(300),
   animal_type: z.enum(["dog", "cat", "other"]),
   urgency: z.enum(["injured", "sick", "healthy", "puppies_kittens"]),
   description: z.string().trim().min(5, "A few words help us find them").max(2000),
   reporter_name: optionalText(100),
-  reporter_contact: z.string().trim().min(3, "How can we reach you?").max(255),
+  reporter_email: z.string().trim().email("Please enter a valid email").max(255),
+  reporter_phone: optionalText(40),
+  photo: strayPhotoSchema.nullish().transform((v) => v ?? null),
 });
 
 export const volunteerSchema = z.object({
@@ -44,19 +53,4 @@ export function toFieldErrors(error: z.ZodError): FieldErrors {
     if (!out[key]) out[key] = issue.message;
   }
   return out;
-}
-
-export async function submitAdoption(data: z.output<typeof adoptionSchema>) {
-  const { error } = await supabase.from("adoption_requests").insert(data);
-  if (error) throw error;
-}
-
-export async function submitStrayReport(data: z.output<typeof strayReportSchema>) {
-  const { error } = await supabase.from("stray_reports").insert(data);
-  if (error) throw error;
-}
-
-export async function submitVolunteer(data: z.output<typeof volunteerSchema>) {
-  const { error } = await supabase.from("volunteer_signups").insert(data);
-  if (error) throw error;
 }
