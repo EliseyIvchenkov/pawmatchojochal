@@ -1,5 +1,5 @@
 import tanBall from "@/assets/puppy-tan-ball.jpg.asset.json";
-import scruffy from "@/assets/puppy-scruffy.jpg.asset.json";
+import gracie from "@/assets/dog-gracie.jpg.asset.json";
 import sleepy from "@/assets/puppy-sleepy.jpg.asset.json";
 import creamEars from "@/assets/dog-cream-ears.jpg.asset.json";
 import orangeKitten from "@/assets/kitten-orange-basket.jpg.asset.json";
@@ -37,15 +37,13 @@ export const pets: Pet[] = [
       "Pelota was found in a coffee field outside Ojochal. He never lets go of his tennis ball and greets everyone with soft puppy eyes.",
   },
   {
-    id: "chispa",
-    name: "Chispa",
+    id: "gracie",
+    name: "Gracie",
     species: "dog",
-    age: "7 weeks",
-    sex: "Boy",
-    photo: scruffy.url,
-    traits: ["Scruffy", "Belly rubs", "Big personality"],
+    photo: gracie.url,
+    traits: ["Blue coat", "Plaid bandana"],
     story:
-      "This little scruffball was found alone on a beach path near Playa Ventanas. Chispa loves lying on his back for belly rubs.",
+      "Gracie is a smooth grey dog with amber eyes, photographed in a plaid bandana, looking for a home in Ojochal.",
   },
   {
     id: "siesta",
