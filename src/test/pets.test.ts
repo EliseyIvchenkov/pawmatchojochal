@@ -31,4 +31,14 @@ describe("available pets", () => {
     expect(pet?.sex).toBe("Girl");
     expect(pet?.photo).toContain("dog-gracie.jpg");
   });
+
+  it("gives no dog an age, since the owner does not know them", () => {
+    expect(pets.filter((pet) => pet.species === "dog" && pet.age !== undefined)).toEqual([]);
+  });
+
+  it("does not describe Gracie by her coat or bandana", () => {
+    const pet = pets.find((pet) => pet.id === "gracie");
+    expect(pet?.traits).toEqual([]);
+    expect(pet?.story).not.toMatch(/bandana|coat|grey|gray/i);
+  });
 });
