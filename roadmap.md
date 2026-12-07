@@ -20,3 +20,4 @@
 - [x] Remove adopted Coco, Oreo, Luz, Canela, and Rocky, plus duplicate Miel, from available pets
 - [x] Add Nieve using the owner's photo, cropped to remove photo-viewer borders
 - [x] Remove Chispa and add Gracie using the owner's photo, with the share-button overlay cleaned out
+- [x] Mark Gracie as a girl on the Adopt page

@@ -40,6 +40,7 @@ export const pets: Pet[] = [
     id: "gracie",
     name: "Gracie",
     species: "dog",
+    sex: "Girl",
     photo: gracie.url,
     traits: ["Blue coat", "Plaid bandana"],
     story:

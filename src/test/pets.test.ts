@@ -23,12 +23,12 @@ describe("available pets", () => {
     expect(pet?.sex).toBeUndefined();
   });
 
-  it("adds Gracie as a dog without inventing age or sex", () => {
+  it("adds Gracie as a dog without inventing her age", () => {
     const pet = pets.find((pet) => pet.id === "gracie");
     expect(pet?.name).toBe("Gracie");
     expect(pet?.species).toBe("dog");
     expect(pet?.age).toBeUndefined();
-    expect(pet?.sex).toBeUndefined();
+    expect(pet?.sex).toBe("Girl");
     expect(pet?.photo).toContain("dog-gracie.jpg");
   });
 });
