@@ -21,3 +21,4 @@
 - [x] Add Nieve using the owner's photo, cropped to remove photo-viewer borders
 - [x] Remove Chispa and add Gracie using the owner's photo, with the share-button overlay cleaned out
 - [x] Mark Gracie as a girl on the Adopt page
+- [x] Mark Nieve as a boy on the Adopt page

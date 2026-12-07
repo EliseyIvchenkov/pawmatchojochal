@@ -15,12 +15,12 @@ describe("available pets", () => {
     ]);
   });
 
-  it("adds Nieve as a dog without inventing age or sex", () => {
+  it("marks Nieve as a boy without inventing his age", () => {
     const pet = pets.find((pet) => pet.id === "nieve");
     expect(pet?.name).toBe("Nieve");
     expect(pet?.species).toBe("dog");
     expect(pet?.age).toBeUndefined();
-    expect(pet?.sex).toBeUndefined();
+    expect(pet?.sex).toBe("Boy");
   });
 
   it("adds Gracie as a dog without inventing her age", () => {
