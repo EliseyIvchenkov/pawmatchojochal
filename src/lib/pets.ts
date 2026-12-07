@@ -69,10 +69,10 @@ export const pets: Pet[] = [
     id: "naranja",
     name: "Naranja",
     species: "cat",
-    sex: "Boy",
+    sex: "Girl",
     photo: orangeKitten.url,
     traits: ["Curious", "Basket napper", "Litter trained"],
     story:
-      "Naranja was found crying under a market stall. Now he spends his days curled in his basket, watching the world with big eyes.",
+      "Naranja was found crying under a market stall. Now she spends her days curled in her basket, watching the world with big eyes.",
   },
 ];
