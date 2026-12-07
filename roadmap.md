@@ -23,3 +23,4 @@
 - [x] Mark Gracie as a girl on the Adopt page
 - [x] Mark Nieve as a boy on the Adopt page
 - [x] Remove all dogs' ages and Gracie's coat/bandana wording from the Adopt page
+- [x] Remove Naranja's age from the Adopt page

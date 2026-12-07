@@ -36,6 +36,10 @@ describe("available pets", () => {
     expect(pets.filter((pet) => pet.species === "dog" && pet.age !== undefined)).toEqual([]);
   });
 
+  it("gives no pet an age, including the cat", () => {
+    expect(pets.filter((pet) => pet.age !== undefined)).toEqual([]);
+  });
+
   it("does not describe Gracie by her coat or bandana", () => {
     const pet = pets.find((pet) => pet.id === "gracie");
     expect(pet?.traits).toEqual([]);
