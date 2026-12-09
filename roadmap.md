@@ -24,4 +24,4 @@
 - [x] Mark Nieve as a boy on the Adopt page
 - [x] Remove all dogs' ages and Gracie's coat/bandana wording from the Adopt page
 - [x] Remove Naranja's age from the Adopt page
-- [x] Mark Naranja as a girl on the Adopt page
+- [x] Mark Naranja as a boy on the Adopt page (owner corrected from girl)

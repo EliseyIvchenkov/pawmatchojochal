@@ -40,12 +40,12 @@ describe("available pets", () => {
     expect(pets.filter((pet) => pet.age !== undefined)).toEqual([]);
   });
 
-  it("marks Naranja as a girl and tells her story that way", () => {
+  it("marks Naranja as a boy and tells his story that way", () => {
     const pet = pets.find((pet) => pet.id === "naranja");
     expect(pet?.name).toBe("Naranja");
     expect(pet?.species).toBe("cat");
-    expect(pet?.sex).toBe("Girl");
-    expect(pet?.story).not.toMatch(/\b(he|his|him)\b/);
+    expect(pet?.sex).toBe("Boy");
+    expect(pet?.story).not.toMatch(/\b(she|her|hers)\b/);
   });
 
   it("does not describe Gracie by her coat or bandana", () => {
